@@ -1,4 +1,6 @@
 import type { Config } from "tailwindcss";
+import daisyui from "daisyui";
+import defaultTheme from "tailwindcss/defaultTheme";
 
 export default {
   content: [
@@ -12,7 +14,11 @@ export default {
         background: "var(--background)",
         foreground: "var(--foreground)",
       },
+      fontFamily: {
+        sans: ["montserrat", "sans-serif", ...defaultTheme.fontFamily.sans],
+        heading: ["the-seasons", "serif"],
+      },
     },
   },
-  plugins: [],
+  plugins: [daisyui],
 } satisfies Config;

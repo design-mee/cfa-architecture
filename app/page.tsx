@@ -1,101 +1,109 @@
 import Image from "next/image";
+import Link from "next/link";
+import Project from "./hero-components/Project";
+import Quote from "./hero-components/Quote";
+import News from "./hero-components/News";
+import Services from "./hero-components/Services";
+import JoinTeam from "./hero-components/JoinTeam";
+import Awards from "./hero-components/Awards";
+import CTA from "./hero-components/CTA";
 
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+    <>
+      <section>
+        <div className='flex flex-col md:flex-row items-center content-evenly h-screen group/image'>
+          <div className='group/text relative w-full h-3/6 group-hover/image:h-1/6 hover:group-hover/image:h-3/6 md:w-3/6 md:h-screen md:hover:w-3/6 md:group-hover/image:w-1/6 md:group-hover/image:h-screen md:hover:group-hover/image:h-screen md:hover:group-hover/image:w-3/6 transition-all '>
             <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
+              src='/images/hero-1.jpg'
+              alt='Hero 1'
+              height={500}
+              width={1000}
+              className='object-cover w-full h-full md:h-screen transition-all duration-500 -z-10'
             />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+            <div>
+              <h1 className='text-white absolute bottom-5 left-6 md:bottom-10 md:left-10 text-5xl md:text-7xl group-hover/image:invisible z-10 font-heading'>
+                Residential
+              </h1>
+              {/* <h1 className='absolute bottom-10 left-10 text-7xl group-hover/image:-rotate-90 group-hover/text:rotate-0 group-hover/image:bottom-40 group-hover/image:-left-28 transition-all duration-500 z-10'>
+                Residential
+              </h1> */}
+              <h1 className='text-white hidden absolute bottom-5 left-6 md:-bottom-12  text-5xl md:text-7xl md:-rotate-90 group-hover/text:block group-hover/image:block group-hover/text:rotate-0 md:group-hover/text:bottom-10 md:group-hover/text:left-10 transition-all duration-500 z-10 font-heading origin-top-left'>
+                Residential
+              </h1>
+              <p></p>
+            </div>
+          </div>
+
+          <div className='relative group/text w-full h-1/6 group-hover/image:h-1/6 hover:group-hover/image:h-3/6 md:w-1/6 md:h-screen md:hover:w-3/6 md:group-hover:w-1/6 md:group-hover/image:h-screen md:hover:group-hover/image:h-screen md:hover:group-hover:w-3/6 transition-all'>
+            <Image
+              src='/images/hero-3.avif'
+              alt='Hero 1'
+              height={500}
+              width={1000}
+              className='object-cover w-full h-full md:h-screen transition-all duration-500'
+            />
+            <div className='absolute text-white bottom-5 left-6 text-5xl md:-bottom-12  md:text-7xl md:-rotate-90 md:group-hover/text:rotate-0 md:group-hover/text:bottom-10 md:group-hover/text:left-10 transition-all duration-500 z-10 origin-top-left'>
+              <h1 className='font-heading'>Apartment</h1>
+              <p></p>
+            </div>
+          </div>
+          <div className='relative group/text w-full h-1/6 group-hover/image:h-1/6 hover:group-hover/image:h-3/6 md:w-1/6 md:h-screen md:hover:w-3/6 md:group-hover:w-1/6 md:group-hover/image:h-screen md:hover:group-hover/image:h-screen md:hover:group-hover:w-3/6 transition-all'>
+            <Image
+              src='/images/hero-3.avif'
+              alt='Hero 1'
+              height={500}
+              width={1000}
+              className='object-cover w-full h-full md:h-screen transition-all duration-500'
+            />
+            <div className='absolute text-white bottom-5 left-6 text-5xl md:-bottom-12  md:text-7xl md:-rotate-90 md:group-hover/text:rotate-0 md:group-hover/text:bottom-10 md:group-hover/text:left-10 transition-all duration-500 z-10 origin-top-left'>
+              <h1 className='font-heading'>Townhouses</h1>
+              <p></p>
+            </div>
+          </div>
+          <div className='relative group/text w-full h-1/6 group-hover/image:h-1/6 hover:group-hover/image:h-3/6 md:w-1/6 md:h-screen md:hover:w-3/6 md:group-hover:w-1/6 md:group-hover/image:h-screen md:hover:group-hover/image:h-screen md:hover:group-hover:w-3/6 transition-all'>
+            <Image
+              src='/images/hero-3.avif'
+              alt='Hero 1'
+              height={500}
+              width={1000}
+              className='object-cover w-full h-full md:h-screen transition-all duration-500'
+            />
+            <div className='absolute text-white bottom-5 left-6 text-5xl md:-bottom-12  md:text-7xl md:-rotate-90 md:group-hover/text:rotate-0 md:group-hover/text:bottom-10 md:group-hover/text:left-10 transition-all duration-500 z-10 origin-top-left'>
+              <h1 className='font-heading'>Townhouses</h1>
+              <p></p>
+            </div>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </section>
+
+      <section className='flex flex-col md:flex-row justify-center gap-8 md:gap-20 my-24 md:my-40  max-w-7xl mx-auto px-6'>
+        <h2 className='inline-block text-4xl !leading-tight max-w-xl font-semibold mx-auto pr-16 md:pr-0 md:text-5xl md:mb-0 md:pb-10'>
+          We stand for quality and design. Through an integral approach we
+          tailor your experience to your needs.
+        </h2>
+        <div className='self-end pl-6'>
+          <p className='!leading-loose text-lg md:text-2xl'>
+            For over 19 years we have been creating environments where people
+            can live, work and meet. Together with our clients we conceive,
+            design and realise high-quality buildings, villas, interiors and
+            landscapes.
+          </p>
+          <Link
+            className='inline-block font-medium mt-12 text-xl md:text-2xl'
+            href={"#"}
+          >
+            About us &rarr;
+          </Link>
+        </div>
+      </section>
+      <Project />
+      <Quote />
+      <News />
+      <Services />
+      <JoinTeam />
+      <Awards />
+      <CTA />
+    </>
   );
 }
