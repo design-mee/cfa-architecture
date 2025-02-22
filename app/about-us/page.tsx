@@ -2,6 +2,18 @@ import React from "react";
 import Image from "next/image";
 import Awards from "../hero-components/Awards";
 import OurProjects from "./OurProjects";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "CF Architects | About us",
+  description:
+    "Learn more about CF Architects, our story, and why we are one of the best architects in Johannesburg",
+  openGraph: {
+    title: "CF Architects | About us",
+    description:
+      "Learn more about CF Architects, our story, and why we are one of the best architects in Johannesburg",
+  },
+};
 
 export default function Page() {
   return (

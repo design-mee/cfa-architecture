@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 
-const postsDirectory = path.join(process.cwd(), "app/playground/posts");
+const postsDirectory = path.join(process.cwd(), "app/blog-posts/posts");
 
 export function getSortedPostsData() {
   // Get file names under /posts
@@ -27,6 +27,7 @@ export function getSortedPostsData() {
       category: matterResult.data.category,
       src: matterResult.data.src,
       content: matterResult.content,
+      description: matterResult.data.description,
       ...matterResult.data,
     };
   });
@@ -75,6 +76,12 @@ export function getPostData(id: string) {
   // Combine the data with the id
   return {
     id,
+    date: matterResult.data.date,
+    title: matterResult.data.title,
+    category: matterResult.data.category,
+    src: matterResult.data.src,
+    content: matterResult.content,
+    description: matterResult.data.description,
     ...matterResult.data,
   };
 }

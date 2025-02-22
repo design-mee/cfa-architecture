@@ -1,3 +1,4 @@
+"use client";
 import React from "react";
 
 type Params = {
@@ -9,19 +10,23 @@ export default function ContactSlideOut({ open, onSetOpen }: Params) {
   return (
     <section
       className={`w-full h-full fixed top-0 right-0 z-[999] ${
-        open ? "bg-opacity-40" : "hidden"
-      } `}
+        open
+          ? "opaciy-100 pointer-events-auto"
+          : "opacity-0 pointer-events-none"
+      }transition-all`}
     >
       <div
         onClick={() => onSetOpen((e: boolean) => !e)}
         className={`absolute w-full h-full top-0 left-0 bg-black ${
-          open ? "bg-opacity-40" : "hidden"
-        } transition-all duration-400`}
+          open
+            ? "bg-opacity-40 pointer-events-auto"
+            : "opacity-0 pointer-events-none"
+        } transition-all duration-500`}
       ></div>
       <div
         className={`ml-auto relative w-full md:w-9/12 bg-white pb-28 ${
           open ? "translate-x-0" : "translate-x-full"
-        } transition-transform duration-1000 delay-300`}
+        } transition-all duration-1000 delay-300`}
       >
         <div
           className={`w-full overflow-y-scroll h-screen relative top-0 right-0`}

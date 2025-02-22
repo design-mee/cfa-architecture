@@ -1,30 +1,35 @@
+import Head from "next/head";
 import { getAllPostIds, getPostData } from "../lib/posts";
-import { Metadata } from "next";
 
 type Props = {
   params: Promise<{ id: string }>;
 };
 
-export async function generateMetaData({ params }: Props) {
-  const id = (await params).id;
-  const postMeta = id;
-  console.log(postMeta);
+export async function generateMetadata({ params }: Props) {
+  const { title, description } = getPostData((await params).id);
 
   return {
-    title: postMeta.title,
-    description: postMeta.description,
+    title: title,
+    description: description,
+    og: {
+      title: title,
+      description: description,
+    },
   };
 }
 
 export default async function Post({ params }: Props) {
-  const postData = getPostData((await params).id);
+  const { title, id, date } = getPostData((await params).id);
   return (
     <div className='my-48'>
-      {postData.title}
+      <Head>
+        <title>{title}</title>
+      </Head>
+      {title}
       <br />
-      {postData.id}
+      {id}
       <br />
-      {postData.date}
+      {date}
     </div>
   );
 }

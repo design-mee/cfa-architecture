@@ -1,6 +1,10 @@
 ---
 title: "Two Forms of Pre-rendering"
-date: "2020-01-01"
+date: "1 January 2020"
+category: "design"
+id: "pre-rendering"
+src: "/images/hero-2.avif"
+description: "Learn about the two different types of pre-rendering, static generation and server-side generation."
 ---
 
 Next.js has two forms of pre-rendering: **Static Generation** and **Server-side Rendering**. The difference is in **when** it generates the HTML for a page.

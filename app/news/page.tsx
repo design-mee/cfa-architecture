@@ -1,5 +1,15 @@
 import React from "react";
 import NewsDisplay from "./NewsDisplay";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "CF Architects | News and News Articles",
+  description: "CF Architect's various news articles and news mention.",
+  openGraph: {
+    title: "CF Architects | News and News Articles",
+    description: "CF Architect's various news articles and news mention.",
+  },
+};
 
 export default function Page() {
   return (

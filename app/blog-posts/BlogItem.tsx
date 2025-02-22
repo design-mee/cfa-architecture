@@ -4,9 +4,9 @@ import React from "react";
 
 type Params = {
   blogName: string;
+  id: string;
   src: string;
   category: string;
-  link: string;
   index: number;
   date: string;
 };
@@ -14,16 +14,18 @@ type Params = {
 export default function BlogItem({
   blogName,
   src,
+  id,
   category,
-  link,
   index,
   date,
 }: Params) {
   const isEven = index % 2;
 
+  console.log(id);
+
   return (
     <div className={isEven ? "md:mt-10" : ""}>
-      <Link href={""}>
+      <Link href={`/${id}`}>
         <Image
           width={900}
           height={300}

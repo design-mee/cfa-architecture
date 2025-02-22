@@ -71,7 +71,7 @@ export default function Header() {
 
             {/* hamburger icon */}
             <svg
-              className={`swap-off fill-current`}
+              className={`swap-off fill-current mix-blend-difference`}
               xmlns='http://www.w3.org/2000/svg'
               width='32'
               height='32'
